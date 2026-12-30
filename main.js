@@ -1,0 +1,20 @@
+document.documentElement.classList.add('js');
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const m=document.querySelector('.menu'),nv=document.querySelector('header nav');
+m.onclick=()=>{const o=nv.classList.toggle('open');m.setAttribute('aria-expanded',o);m.firstChild.className='fa-solid fa-'+(o?'xmark':'bars')};
+const q=document.getElementById('enq');
+if(q)q.onsubmit=e=>{e.preventDefault();const l=[...q.querySelectorAll('input,select,textarea')].filter(x=>x.value).map(x=>x.parentNode.firstChild.textContent+': '+x.value);location.href='https://wa.me/919953464246?text='+encodeURIComponent('New enquiry\n'+l.join('\n'))};
+const f=document.getElementById('bk');
+if(f){const s=[...f.querySelectorAll('fieldset')],t=f.querySelectorAll('.tabs li'),$=i=>document.getElementById(i);let n=0;
+new URLSearchParams(location.search).forEach((v,k)=>{if(f.elements[k]&&v)f.elements[k].value=v});
+const data=()=>s.slice(0,3).flatMap(x=>[...x.querySelectorAll('input,select')]).filter(e=>e.value).map(e=>e.parentNode.firstChild.textContent+': '+e.value);
+const valid=()=>[...s[n].querySelectorAll('input,select')].every(e=>e.reportValidity());
+const show=()=>{s.forEach((x,i)=>x.classList.toggle('on',i==n));t.forEach((x,i)=>x.classList.toggle('on',i==n));$('back').hidden=!n;$('next').hidden=n==3;$('send').hidden=$('mail').hidden=n<3;
+if(n==3){$('sum').replaceChildren(...data().map(l=>{const p=document.createElement('div');p.textContent=l;return p}))}};
+const next=()=>{if(n<3&&valid()){n++;show()}};
+$('next').onclick=next;$('back').onclick=()=>{n--;show()};f.onsubmit=e=>{e.preventDefault();next()};
+const msg=()=>encodeURIComponent('New booking - Unique Enterprises\n'+data().join('\n'));
+$('send').onclick=()=>location.href='https://wa.me/919953464246?text='+msg();
+$('mail').onclick=()=>location.href='mailto:tiwariguddu45@gmail.com?subject=Cargo%20booking&body='+msg();show()}
